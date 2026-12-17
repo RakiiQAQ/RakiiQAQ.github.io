@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html data-page-node-id="DT8tfT4AYhrZ1e9jluLfQ9" data-theme="light" lang="zh-CN">
 <head data-page-node-id="mk6oAFBFKch32f9fPSNTuQ">
-<script data-page-node-id="TqRwBHIc9WuhNpEedEqCSx" src="/page/page_comm/inject.js"></script>
 <meta data-page-node-id="JoHcST48FBaGmpri1HpufQ" charset="UTF-8">
 <meta data-page-node-id="nIFlwEfLn0xyoxkE9FIlZg" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no" name="viewport">
 <meta data-page-node-id="CYVHOcL6cJA1DSQqynXZpP" content="#C89B4A" name="theme-color">
@@ -10,7 +9,7 @@
 <meta data-page-node-id="OyReyyAGIc4dk9gw5lTFVe" content="default" name="apple-mobile-web-app-status-bar-style">
 <meta data-page-node-id="fBl5BVSiZ4dHrGJg09BDbC" content="旅行工作台" name="apple-mobile-web-app-title">
 <link data-page-node-id="PI6494nmmvjpFiAFIXcFEi" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C89B4A'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E" rel="apple-touch-icon">
-<link data-page-node-id="N10KhcbEe3V0zL6JRE1Hft" href="data:application/manifest+json,{" name":"旅行工作台","short_name":"旅行台","start_url":".","display":"standalone","background_color":"%23FDF9F2","theme_color":"%23C89B4A","icons":[{"src":"data:image>
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIuaXheihjOW3peS9nOWPsCIsICJzaG9ydF9uYW1lIjogIuaXheihjOWPsCIsICJzdGFydF91cmwiOiAiLiIsICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLCAiYmFja2dyb3VuZF9jb2xvciI6ICIjRkRGOUYyIiwgInRoZW1lX2NvbG9yIjogIiNDODlCNEEiLCAiaWNvbnMiOiBbeyJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCclM0UlM0NyZWN0IHdpZHRoPSc2NCcgaGVpZ2h0PSc2NCcgcng9JzE0JyBmaWxsPSclMjNDODlCNEEnLyUzRSUzQ3RleHQgeD0nMzInIHk9JzQ0JyBmb250LXNpemU9JzM0JyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyUzRSVGMCU5RiVBNyVBRCUzQy90ZXh0JTNFJTNDL3N2ZyUzRSIsICJzaXplcyI6ICJhbnkiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIn1dfQ==">
 <title data-page-node-id="n8iSAJZHReDFWlIqPT3TKm" data-pnid-children="H8OADj8LujR7wNFO8S03gE">旅行工作台</title>
 <style data-page-node-id="EsGHTuY2bxOqFt5a9zv4b3" data-pnid-children="dlpZZ33btdxbnzJR31kcZQ">
 /* =========================================================
@@ -237,6 +236,12 @@ textarea.input{resize:vertical;min-height:84px}
 .modal h3{margin:0 0 12px;font-size:16px}
 .modal .field{margin-bottom:10px}
 .modal label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+/* 弹窗表单移动端适配：16px 字体避免 iOS 聚焦自动缩放；统一左对齐，修正日期框居中/前置留白；窄屏字段改为单列堆叠，防止并排挤压重叠 */
+.modal input,.modal select,.modal textarea{font-size:16px;text-align:left}
+.modal input[type=date],.modal input[type=date]::-webkit-datetime-edit{text-align:left}
+.modal input[type=number]{-moz-appearance:textfield}
+@media(max-width:560px){.modal .row{flex-wrap:wrap}.modal .row>.field.grow{flex:1 1 100%;width:100%}}
+body.modal-open{position:fixed;width:100%;overflow:hidden}
 #toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:20px;font-size:12px;z-index:90;opacity:0;pointer-events:none;transition:.22s;max-width:86%;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media(min-width:560px){.modal-backdrop{align-items:center;padding:20px}.modal{border-radius:18px}}
@@ -315,7 +320,7 @@ var CITY_SEED={
  ID:[{n:'雅加达',en:'Jakarta',lat:-6.21,lon:106.85},{n:'巴厘岛',en:'Bali',lat:-8.65,lon:115.22},{n:'日惹',en:'Yogyakarta',lat:-7.80,lon:110.36},{n:'泗水',en:'Surabaya',lat:-7.25,lon:112.75}],
  PH:[{n:'马尼拉',en:'Manila',lat:14.60,lon:120.98},{n:'宿务',en:'Cebu',lat:10.32,lon:123.89},{n:'长滩',en:'Boracay',lat:11.97,lon:121.92},{n:'巴拉望',en:'Palawan',lat:9.83,lon:118.74}],
  IN:[{n:'德里',en:'Delhi',lat:28.61,lon:77.21},{n:'孟买',en:'Mumbai',lat:19.08,lon:72.88},{n:'斋浦尔',en:'Jaipur',lat:26.91,lon:75.79},{n:'瓦拉纳西',en:'Varanasi',lat:25.32,lon:82.97}],
- CN:[{n:'北京',en:'Beijing',lat:39.90,lon:116.41},{n:'上海',en:'Shanghai',lat:31.23,lon:121.47},{n:'成都',en:'Chengdu',lat:30.57,lon:104.07},{n:'西安',en:"Xi'an",lat:34.34,lon:108.94},{n:'广州',en:'Guangzhou',lat:23.13,lon:113.26},{n:'重庆',en:'Chongqing',lat:29.56,lon:106.55},{n:'杭州',en:'Hangzhou',lat:30.27,lon:120.15},{n:'厦门',en:'Xiamen',lat:24.48,lon:118.09}],
+ CN:[{n:'北京',en:'Beijing',lat:39.90,lon:116.41},{n:'上海',en:'Shanghai',lat:31.23,lon:121.47},{n:'成都',en:'Chengdu',lat:30.57,lon:104.07},{n:'西安',en:"Xi'an",lat:34.34,lon:108.94},{n:'广州',en:'Guangzhou',lat:23.13,lon:113.26},{n:'重庆',en:'Chongqing',lat:29.56,lon:106.55},{n:'杭州',en:'Hangzhou',lat:30.27,lon:120.15},{n:'厦门',en:'Xiamen',lat:24.48,lon:118.09},{n:'延吉',en:'Yanji',lat:42.90,lon:129.51},{n:'长白山',en:'Changbaishan',lat:42.05,lon:128.06},{n:'二道白河',en:'Erdao Baihe',lat:42.12,lon:128.09},{n:'哈尔滨',en:'Harbin',lat:45.80,lon:126.53},{n:'长春',en:'Changchun',lat:43.82,lon:125.32},{n:'沈阳',en:'Shenyang',lat:41.80,lon:123.43},{n:'大连',en:'Dalian',lat:38.91,lon:121.62},{n:'吉林',en:'Jilin',lat:43.84,lon:126.55},{n:'牡丹江',en:'Mudanjiang',lat:44.58,lon:129.63},{n:'南京',en:'Nanjing',lat:32.06,lon:118.80},{n:'苏州',en:'Suzhou',lat:31.30,lon:120.58},{n:'武汉',en:'Wuhan',lat:30.59,lon:114.31},{n:'长沙',en:'Changsha',lat:28.23,lon:112.94},{n:'青岛',en:'Qingdao',lat:36.07,lon:120.38},{n:'天津',en:'Tianjin',lat:39.08,lon:117.20},{n:'昆明',en:'Kunming',lat:25.04,lon:102.71},{n:'大理',en:'Dali',lat:25.59,lon:100.27},{n:'丽江',en:'Lijiang',lat:26.87,lon:100.23},{n:'三亚',en:'Sanya',lat:18.25,lon:109.51},{n:'桂林',en:'Guilin',lat:25.27,lon:110.29},{n:'张家口',en:'Zhangjiakou',lat:40.82,lon:114.88},{n:'秦皇岛',en:'Qinhuangdao',lat:39.94,lon:119.60}],
  GB:[{n:'伦敦',en:'London',lat:51.51,lon:-0.13},{n:'爱丁堡',en:'Edinburgh',lat:55.95,lon:-3.19},{n:'曼彻斯特',en:'Manchester',lat:53.48,lon:-2.24},{n:'巴斯',en:'Bath',lat:51.38,lon:-2.36}],
  FR:[{n:'巴黎',en:'Paris',lat:48.86,lon:2.35},{n:'尼斯',en:'Nice',lat:43.71,lon:7.26},{n:'里昂',en:'Lyon',lat:45.76,lon:4.84},{n:'马赛',en:'Marseille',lat:43.30,lon:5.37}],
  DE:[{n:'柏林',en:'Berlin',lat:52.52,lon:13.41},{n:'慕尼黑',en:'Munich',lat:48.14,lon:11.58},{n:'法兰克福',en:'Frankfurt',lat:50.11,lon:8.68},{n:'汉堡',en:'Hamburg',lat:53.55,lon:9.99}],
@@ -620,14 +625,10 @@ function unsyncItem(item){
   delete item.financeId;delete item.bookingId;
 }
 function routeUrl(from,to){
-  var c=currentCountry();
-  if(c.map==='google') return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(from||'')+'&destination='+encodeURIComponent(to||'')+'&travelmode=transit';
   return 'https://maps.apple.com/?daddr='+encodeURIComponent(to||'')+'&dirflg=r';
 }
-/* 按地点名称打开地图搜索（预订名 → 地图定位） */
+/* 按地点名称打开地图搜索（预订名 → 地图定位）：固定使用苹果地图 */
 function mapSearchUrl(q){
-  var c=currentCountry();
-  if(c.map==='google')return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q||'');
   return 'https://maps.apple.com/?q='+encodeURIComponent(q||'');
 }
 function findCityCoord(name){
@@ -671,11 +672,15 @@ function mergePacking(showMsg){
 }
 function clothingAdvice(minTemp,c){
   var r=CLOTHES_RULES.find(function(x){return minTemp<=x.max})||CLOTHES_RULES[CLOTHES_RULES.length-1];
+  var text=r.text;
   var extra=c.climate||'';
-  if(/altitude/.test(extra)) r.text+='；高海拔注意防晒与保暖';
-  if(/desert/.test(extra)) r.text+='；沙漠昼夜温差大，备头巾';
-  if(c.id==='JP') r.text+='；步行多，穿舒适鞋';
-  return r.text;
+  var tips=[];
+  if(/altitude/.test(extra)) tips.push('高海拔注意防晒与保暖');
+  if(/desert/.test(extra)) tips.push('沙漠昼夜温差大，备头巾');
+  if(c.id==='JP') tips.push('步行多，穿舒适鞋');
+  var seen={};
+  tips.forEach(function(t){if(!seen[t]){seen[t]=1;text+='；'+t}});
+  return text;
 }
 function toast(msg){
   var t=$('#toast'); if(!t)return;
@@ -688,10 +693,16 @@ function downloadBlob(content,name,type){
   a.href=url;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);
   setTimeout(function(){URL.revokeObjectURL(url)},800);
 }
+var modalScrollY=0,modalScrollLock=false;
 function openModal(title,body,footer){
+  if(!modalScrollLock){modalScrollY=window.pageYOffset||document.documentElement.scrollTop||0;document.body.classList.add('modal-open');document.body.style.top=(-modalScrollY)+'px';modalScrollLock=true}
   $('#modalRoot').innerHTML='<div class="modal-backdrop" data-act="closeModal"><div class="modal"><h3>'+esc(title)+'</h3>'+body+(footer||'<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" data-act="closeModal">关闭</button></div>')+'</div></div>';
 }
-function closeModal(){$('#modalRoot').innerHTML=''}
+/* 关闭弹窗：恢复背景滚动并回到打开时的位置 */
+function closeModal(){
+  $('#modalRoot').innerHTML='';
+  if(modalScrollLock){document.body.classList.remove('modal-open');document.body.style.top='';modalScrollLock=false;var y=modalScrollY;requestAnimationFrame(function(){window.scrollTo(0,y)})}
+}
 function applyTheme(){document.documentElement.setAttribute('data-theme',state.theme==='dark'?'dark':'light')}
 
 /* =========================================================
@@ -717,7 +728,6 @@ function renderContent(){
   var f={itinerary:renderItinerary,tips:renderTips,booking:renderBooking,money:renderMoney,tools:renderTools}[state.tab]||renderItinerary;
   $('#content').innerHTML=f();
   if(state.tab==='itinerary') loadWeather();
-  if(state.tab==='tools') updateConv();
 }
 
 /* =========================================================
@@ -940,9 +950,9 @@ function renderWeatherCard(){
       return '<div class="wcell"><div class="wd">'+esc(d.date.slice(5))+'</div><div class="sub">天气获取中…</div></div>';
     }
     var icon=(w.pop||0)>=60?'🌧️':(w.pop||0)>=30?'🌦️':'☀️';
-    return '<div class="wcell"><div class="wd">'+esc(d.date.slice(5))+' '+esc(d.city)+'</div><div class="wi">'+icon+'</div><div class="wt">'+Math.round(w.max)+'° / '+Math.round(w.min)+'°</div><div class="sub">降水 '+(w.pop||0)+'%</div></div>';
+    return '<div class="wcell"><div class="wd">'+esc(d.date.slice(5))+' '+esc(d.city)+'</div><div class="wi">'+icon+'</div><div class="wt">'+Math.round(w.max)+'℃ / '+Math.round(w.min)+'℃</div><div class="sub">降水 '+(w.pop||0)+'%</div></div>';
   }).join('');
-  return '<div class="card"><h3>🌤️ 目的地天气 <span class="hint"><button class="btn ghost sm" data-act="refreshWeather">刷新</button></span></h3><div class="weather-grid">'+cells+'</div><div class="sub" style="margin-top:8px">横向滑动查看全部 · 预报覆盖今天起 16 天，超出或断网可手动填写。</div></div>';
+  return '<div class="card"><h3>🌤️ 目的地天气 <span class="hint"><button class="btn ghost sm" data-act="refreshWeather">刷新</button></span></h3><div class="weather-grid">'+cells+'</div><div class="sub" style="margin-top:8px">单位℃（摄氏）· 横向滑动查看全部 · 预报覆盖今天起 16 天，超出或断网可手动填写。</div></div>';
 }
 function renderClothCard(){
   var mins=state.days.map(function(d){var w=weatherFor(d);return w?Number(w.min):null}).filter(function(x){return x!=null});
@@ -1225,7 +1235,6 @@ function renderMoney(){
    10. 工具 Tab
    ========================================================= */
 function renderTools(){
-  var c=currentCountry();
   var packs=state.packing.items.filter(function(x){return packFilter==='全部'||x.cat===packFilter});
   var done=state.packing.items.filter(function(x){return x.done}).length, n=state.packing.items.length;
   var cats=['全部','证件','衣物','电子','洗漱','药品','其他'];
@@ -1235,21 +1244,6 @@ function renderTools(){
     '<div class="row" style="margin-top:8px"><input class="input grow" id="packInput" data-enter="addPack" placeholder="添加物品…"><select class="input" id="packCat" style="width:78px">'+cats.slice(1).map(function(x){return '<option>'+x+'</option>'}).join('')+'</select><button class="btn sm" data-act="addPack">＋</button></div>'+
     '</div>';
 
-  var codes=allCountries().map(function(x){return x.cur}).filter(function(v,i,a){return a.indexOf(v)===i});
-  var opts=codes.map(function(code){var cc=countryByCur(code)||{};return '<option value="'+code+'" '+(code===c.cur?'selected':'')+'>'+(cc.flag||'🏳️')+' '+code+'</option>'}).join('');
-  var converter='<div class="card"><h3>💱 汇率换算 <span class="hint"><button class="btn ghost sm" data-act="refreshFx">刷新汇率</button></span></h3>'+
-    '<div class="row"><input class="input grow" id="curAmount" data-input="convAmount" type="number" value="1000"><select class="input" id="curCode" data-change="convCode" style="width:110px">'+opts+'</select></div>'+
-    '<div style="text-align:center;margin:6px 0"><button class="btn ghost sm" data-act="swapCur">↓ 切换方向</button></div>'+
-    '<div class="conv-result" id="convResult">—</div><div class="conv-rate" id="convRate">1 '+c.cur+' = '+yuan(c.rate)+'</div>'+
-    '<div class="sub" style="text-align:center;margin-top:6px">离线自动回退内置汇率 · 刷新需联网</div></div>';
-
-  var langs=Object.keys(LANG_BCP);if(langs.indexOf(c.lang)<0)langs.unshift(c.lang);
-  var photo='<div class="card"><h3>📷 拍照翻译 <span class="hint">轻量模式</span></h3><input class="input" type="file" accept="image/*" capture="environment" id="photoInput" data-change="photoPicked"><div class="sub" id="photoName" style="margin:8px 0">选择照片后跳转到网页翻译。</div><div class="row"><button class="btn sm" data-act="photoTranslate" data-engine="google">Google 翻译</button><button class="btn ghost sm" data-act="photoTranslate" data-engine="youdao">有道翻译</button></div></div>';
-
-  var voice='<div class="card"><h3>🎙️ 语音翻译 <span class="hint">Web Speech API</span></h3><div class="pill-row" id="voiceTargets">'+langs.map(function(l,i){return '<button data-act="voiceTarget" data-l="'+l+'" class="'+(l===c.lang?'on':'')+'">'+l+'</button>'}).join('')+'</div>'+
-    '<textarea class="input" id="voiceText" placeholder="识别结果 / 手动输入要翻译的话">'+esc(state.translateNote)+'</textarea>'+
-    '<div class="row" style="margin-top:8px"><button class="btn sm" data-act="startVoice">开始说话</button><button class="btn ghost sm" data-act="stopVoice">停止</button><button class="btn ghost sm" data-act="translateVoice">翻译</button></div><div class="sub" id="voiceStatus" style="margin-top:6px">目标语言：'+esc(c.lang)+'</div></div>';
-
   var settings='<div class="card"><h3>⚙️ 设置 / 数据管理</h3><div class="row wrap">'+
     '<button class="btn ghost sm" data-act="exportAll">导出全部数据(JSON)</button>'+
     '<button class="btn ghost sm" data-act="importAll">导入</button>'+
@@ -1257,7 +1251,7 @@ function renderTools(){
     '<button class="btn danger sm" data-act="clearAll">清空</button></div>'+
     '<div class="sub" style="margin-top:8px">数据保存在本机 localStorage，不上传服务器。换设备请先导出 JSON。</div></div>';
 
-  return packing+converter+photo+voice+settings;
+  return packing+settings;
 }
 function updateConv(){
   var amtEl=$('#curAmount'),codeEl=$('#curCode');if(!amtEl||!codeEl)return;
@@ -2038,8 +2032,20 @@ $('#importFile').addEventListener('change',function(e){
   reader.readAsText(f);e.target.value='';
 });
 
+/* 纠正落回默认坐标的行程：城市名能在内置表命中且偏差 >0.5° 时，用标准坐标修正 */
+function fixDayCoords(){
+  var changed=false;
+  state.days.forEach(function(d){
+    var co=findCityCoord(d.city);
+    if(!co||co.lat==null)return;
+    var cur=d.coord||{};
+    if(cur.lat==null||Math.abs(Number(cur.lat)-co.lat)>0.5||Math.abs(Number(cur.lon)-co.lon)>0.5){d.coord={lat:co.lat,lon:co.lon};changed=true}
+  });
+  if(changed)save();
+}
 function loadWeather(){
   if(weatherLoading||!state.days.length)return;
+  fixDayCoords();
   var r=weatherRange();
   /* 仅请求免费预报范围内的日期，避免一个超范围日期导致整组请求失败 */
   var needs=state.days.filter(function(d){return d.coord&&d.coord.lat!=null&&d.date&&d.date>=r.today&&d.date<=r.horizon});
@@ -2057,7 +2063,7 @@ function loadWeather(){
   Promise.all(pending.map(function(k){
     var g=groups[k],dates=g.dates.slice().sort();
     var url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(g.lat)+'&longitude='+encodeURIComponent(g.lon)+
-      '&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&start_date='+dates[0]+'&end_date='+dates[dates.length-1]+'&timezone=auto';
+      '&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=celsius&start_date='+dates[0]+'&end_date='+dates[dates.length-1]+'&timezone=auto';
     return fetch(url).then(function(resp){if(!resp.ok)throw new Error('net');return resp.json()}).then(function(j){
       if(!j||!j.daily)throw new Error('bad');
       var byDate={};
